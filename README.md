@@ -2,7 +2,7 @@
 
 Project for the **Research Methodology** course, Université Jean Monnet, Saint-Étienne (Dr. Mirco Soderi).
 
-**Authors:** Majd Chamas, [Partner name]
+**Authors:** Majd Chamas, Mounia Hihoud
 
 ---
 

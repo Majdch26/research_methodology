@@ -1,108 +1,123 @@
-# Predicting Eyewitness Accuracy from the Voice: Can a Minimal Model Do as Well?
+# Do We Need 94 Features? Predicting Eyewitness Accuracy from the Voice with a Minimal Model
 
-Project for the **Research Methodology** course at Université Jean Monnet, Saint-Étienne (instructor: Dr. Mirco Soderi).
+Project for the **Research Methodology** course, Université Jean Monnet, Saint-Étienne (Dr. Mirco Soderi).
 
-**Authors:** Majd Chamas, Mounia Hihoud
+**Authors:** Majd Chamas, [Partner name]
 
 ---
 
-## About this project
+## Overview
 
-This repository has the work for our Research Methodology project. The project has two parts:
+This repository contains our report and the code of our experiments. We start from the paper of Gustafsson, Lachmann and Laukka (2025), which predicts if an eyewitness statement is correct or incorrect from the voice only, using 94 acoustic features. Their own analysis shows that only a few of these features carry most of the information, mainly pauses and loudness. So we test if a model with only 3 or 6 features can reach the same performance as the full model.
 
-1. **A review of a published paper.** We read the paper, summarize its research question, methodology and results, and then assess it as reviewers (strengths, weaknesses, reproducibility).
-2. **A small follow-up study.** We use the authors' public data to answer our own research question, which builds on what the paper found.
-
-The deliverables are a report written in LaTeX and a short presentation (3 slides, 3 minutes).
-
-## The reviewed paper
+## Original paper
 
 > P. U. Gustafsson, T. Lachmann and P. Laukka. **Machine Learning Predicts Accuracy in Eyewitnesses' Voices.** *Journal of Nonverbal Behavior*, 49, 155–169, 2025.
-> DOI: [10.1007/s10919-024-00474-9](https://doi.org/10.1007/s10919-024-00474-9)
+> https://doi.org/10.1007/s10919-024-00474-9
 
-Honest eyewitnesses can still be wrong, and people (police, jurors, lay persons) are close to chance when they try to tell a correct statement from an incorrect one. Earlier studies found that correct statements tend to be said louder and with shorter pauses, but they only compared averages. They did not predict whether one new statement is correct.
+51 participants watched a staged crime video and then answered free recall and cued recall questions. Their answers were split into 3,337 statements, each one labelled as correct or incorrect, and each statement is described by 94 acoustic features (88 eGeMAPS features from openSMILE and 6 pause features). The authors train support vector machines with 5-fold cross-validation and obtain an AUC between 0.62 and 0.71, depending on the type of recall.
 
-The authors try to make this prediction with machine learning. They:
+## Research question
 
-- recorded 51 participants who watched a staged crime video and then answered free recall and cued recall questions,
-- split the answers into 3,337 statements, each labelled as correct or incorrect,
-- described each statement with 94 acoustic features (the eGeMAPS set from openSMILE, plus 6 pause features),
-- trained support vector machines (SVM) with grid search and 5-fold cross-validation,
-- measured performance with the area under the ROC curve (AUC), and used permutation importance and Lasso logistic regression to see which features matter most.
+> **Can a minimal model with only 3 to 6 acoustic features reach the same AUC as the full model with all 94 features?**
 
-**Main results:** the classifiers are above chance, with AUC between about 0.62 and 0.71 depending on the type of recall. Loudness and pause length are the most useful cues: louder speech goes with correct statements, and longer pauses with incorrect ones.
+We say that a small set reaches "the same AUC" if it loses less than **0.02** of AUC compared to the full model, which is the standard deviation of the AUC across folds reported in the original paper. The loss is tested with a one-sided 95% bootstrap interval.
 
-## Our research question
+## Data
 
-The full model uses 94 features, but only a few of them seem to carry most of the information. So we ask:
+The data was published by the authors on OSF: **https://osf.io/emdj9/**
 
-> **Can a minimal model with only 3 to 6 acoustic features (for example pause length, loudness and F2 amplitude) reach the same AUC as the full model with all 94 features?**
+We use the file `master_functionals_new_features.csv`:
 
-A smaller model would be simpler, faster to compute and much easier to interpret, which matters if this kind of tool were ever used in a legal setting.
+- 3,337 rows, one per statement
+- 94 acoustic features (pitch, loudness, voice quality, formants, spectral features, rhythm and pauses)
+- `accuracy`: the label, 1 = correct (2,555 statements, 76.6%), 0 = incorrect (782 statements)
+- `participant`: the witness ID (51 witnesses, between 37 and 112 statements each)
+- `free_cued_recall`: the type of recall. Code 2 is cued recall (2,760 statements), codes 1 and 3 are free recall (577 statements, the number given in the paper)
 
-Our plan:
+The CSV file is not included in this repository. Download it from OSF and put it next to the notebook.
 
-1. Reproduce the full 94-feature baseline and check that we get an AUC close to the one reported in the paper.
-2. Build small feature sets (3, 4, 5 and 6 features), chosen in advance from the feature ranking in the paper, or selected inside the cross-validation folds so that the result is not inflated.
-3. Compare each small model with the full model using the same classifier, the same cross-validation and the same metric (AUC).
-4. Check whether the result still holds with other classifiers (logistic regression, random forest) and with a cross-validation that keeps all the statements of one witness in the same fold.
+## What we did
 
-## Dataset
+**Preprocessing.** Like in the original paper, every feature is standardised inside each witness, because some people always speak louder or slower than others. A value of +1 means "one standard deviation above what this person usually does".
 
-The data is shared by the authors on OSF: **https://osf.io/emdj9/**
+**Feature sets.** All the sets were fixed before running any experiment, using the feature rankings of the original paper:
 
-The raw voice recordings are not public for ethical reasons, but the extracted features are. The files are:
-
-| File | Content |
+| Set | Features |
 |---|---|
-| `master_functionals_new_features.csv` | **Main file.** 3,337 rows (one per statement), with the 94 features used in the paper. |
-| `master_functionals.csv` | Same table without the 6 pause features (88 eGeMAPS features). |
-| `master_low_level.csv` | Only a Git LFS pointer (the real file is about 540 MB). We do not need it. |
+| F94 | all 94 features (reference) |
+| F6 | the 6 features in the top 10 of the three importance analyses of the paper |
+| F3 | the 3 features in the top 3 of two of the three analyses: `CumPauseLength`, `F2amplitudeLogRelF0_sma3nz_amean`, `loudness_sma3_pctlrange0-2` |
+| P6 | the 6 pause features |
 
-Main columns in `master_functionals_new_features.csv`:
+F6 adds `F3frequency_sma3nz_amean`, `spectralFluxV_sma3nz_amean` and `F1amplitudeLogRelF0_sma3nz_stddevNorm` to F3.
 
-- **Acoustic features (94):** pitch (`F0semitone...`), loudness (`loudness_sma3_...`, `equivalentSoundLevel_dBp`), voice quality (jitter, shimmer, HNR), formants F1 to F3 (frequency, bandwidth, amplitude), spectral features (MFCC 1 to 4, alpha ratio, Hammarberg index, slopes), rhythm (voiced and unvoiced segment lengths) and pauses (`CumPauseLength`, `MeanPauseSegmentLength`, `PausesAbove0.5Sec` ... `PausesAbove2Sec`).
-- **`accuracy`:** the label, 1 = correct (2,555 statements, 76.6%) and 0 = incorrect (782 statements).
-- **`participant`:** witness ID, 51 witnesses with 37 to 112 statements each.
-- **`free_cued_recall`:** type of recall (codes 1, 2 and 3, not documented in the files).
-- **`confidence_level`** (0 to 100) and **`confidence_type`:** missing for 915 rows, not used as features.
-- Other columns (`filename`, `statement`, `study`, `session`, index columns) are information only.
+**Cross-validation.** We use 5 folds, with two ways of splitting the data:
 
-The classes are unbalanced (about 3 correct statements for 1 incorrect), which is one reason why AUC is used instead of accuracy.
+- **by statement**, like in the original paper: the same witness can be in the training and the test set;
+- **by witness**: all the statements of one witness stay in the same fold, so the model is always tested on people it has never heard. This is closer to a real use.
 
-To run the code, download the CSV files from OSF and put them in the `data/` folder.
+Each cross-validation is repeated several times with different splits, and all the models and feature sets use the same folds, so the comparisons are paired.
+
+**Models.** Logistic regression (L2, our main model), SVM (the model of the original paper, linear or RBF kernel) and random forest (500 trees). Hyperparameters are tuned with an inner 3-fold cross-validation inside each training fold (nested cross-validation), and classes are weighted because of the imbalance.
+
+**Experiments (in the order of the notebook):**
+
+1. Load and describe the data.
+2. Compare F94 with the small sets using logistic regression, split by statement and by witness.
+3. Compute the loss of AUC (F94 minus small set) with a 95% confidence interval, using a bootstrap over witnesses.
+4. Compare our chosen sets with random sets of 3 or 6 features, and with 3 or 6 features selected by a Lasso regression inside each training fold. This checks that our sets are not good only because they were taken from rankings computed on the same data.
+5. Check that the models are better than chance with a permutation test (labels shuffled inside each witness, alpha = 0.05).
+6. Repeat the comparison with the SVM and the random forest.
+7. Run F94 and F6 on free recall and cued recall separately, and check that we get results close to the original paper.
+8. Save all the results and the chart.
+
+**Settings** (at the top of the notebook):
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `N_REPEATS` | 10 | repetitions of each cross-validation |
+| `N_BOOT` | 2000 | bootstrap samples for the confidence interval |
+| `N_RANDOM` | 100 | random feature sets in experiment 4 |
+| `N_PERM` | 1000 | permutations for the test against chance |
+| `MARGIN` | 0.02 | maximum loss of AUC to say "same AUC" |
+| `SEED` | 42 | random seed, so the results can be reproduced |
+
+## Results
+
+[To be completed with the final numbers: AUC of each feature set, loss of AUC with its confidence interval, and the answer to the research question.]
 
 ## Repository structure
 
 ```
 .
-├── data/          # CSV files from OSF (download them yourself, see above)
-├── notebooks/     # Jupyter notebooks for exploration and experiments
-├── src/           # Python scripts (preprocessing, models, evaluation)
-├── results/       # Tables and figures produced by the experiments
-├── report/        # LaTeX source of the report and the final PDF
-├── slides/        # The 3-slide presentation
+├── experiments.ipynb          # all the experiments, one section per step
+├── results/
+│   ├── results.txt            # all the numbers in text form
+│   ├── results.json           # the same numbers in JSON
+│   ├── results_summary.csv    # summary table
+│   └── auc_by_feature_set.png # chart used in the report and slides
+├── report/
+│   ├── main.tex               # LaTeX source of the report
+│   └── report.pdf             # compiled report
+├── slides/                    # 3-slide presentation
 └── README.md
 ```
 
-## Requirements
+## How to run
 
-The experiments use Python 3 with:
-
-- pandas, numpy
-- scikit-learn
-- matplotlib
+Requirements: Python 3 with pandas, numpy, scikit-learn and matplotlib.
 
 ```
 pip install pandas numpy scikit-learn matplotlib
 ```
 
+1. Download `master_functionals_new_features.csv` from OSF and put it in the same folder as `experiments.ipynb`.
+2. Open the notebook in Jupyter or Google Colab and run all the cells from top to bottom.
+3. For a short test run (about 5 to 10 minutes), set `QUICK = True` in the first code cell. For the final results, keep `QUICK = False`. The full run takes about 1 to 2 hours on a laptop and about 3 hours on free Colab.
+
 ## References
 
-- P. U. Gustafsson, T. Lachmann and P. Laukka. Machine learning predicts accuracy in eyewitnesses' voices. *Journal of Nonverbal Behavior*, 49, 155–169, 2025. https://doi.org/10.1007/s10919-024-00474-9
+- P. U. Gustafsson, T. Lachmann and P. Laukka. Machine learning predicts accuracy in eyewitnesses' voices. *Journal of Nonverbal Behavior*, 49, 155–169, 2025.
 - Data and code of the original study: https://osf.io/emdj9/
 - F. Eyben et al. The Geneva Minimalistic Acoustic Parameter Set (GeMAPS) for voice research and affective computing. *IEEE Transactions on Affective Computing*, 7(2), 190–202, 2016.
-
-## Acknowledgements
-
-The data and the original analysis belong to Gustafsson, Lachmann and Laukka. This repository is a student project made for a course, and it is not linked to the authors.

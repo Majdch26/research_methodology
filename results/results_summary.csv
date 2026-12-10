@@ -1,0 +1,9 @@
+split,set,LogReg,SVM,RF,delta,upper95,same AUC
+statement,F94,0.639,0.633,0.643,,,
+statement,F6,0.643,0.63,0.606,-0.004,0.003,True
+statement,F3,0.638,0.635,0.596,0.001,0.009,True
+statement,P6,0.53,0.528,0.535,0.109,0.133,False
+witness,F94,0.637,0.626,0.627,,,
+witness,F6,0.644,0.628,0.591,-0.005,0.002,True
+witness,F3,0.64,0.633,0.568,-0.0,0.007,True
+witness,P6,0.533,0.525,0.517,0.106,0.133,False

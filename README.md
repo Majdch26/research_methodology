@@ -142,7 +142,8 @@ All the details are in the paper (`report/report.pdf`).
 │   └── auc_by_feature_set.png # chart used in the paper and the slides
 ├── report/
 │   ├── main.tex               # LaTeX source of the paper
-│   └── report.pdf             # compiled paper
+│   ├── report.pdf             # compiled paper
+│   └── overleaf_project.zip   # Overleaf project exported as a ZIP
 ├── slides/                    # LaTeX (Beamer) source and PDF of the presentation
 └── README.md
 ```
@@ -155,13 +156,15 @@ We used Python 3 and Jupyter Notebook. The libraries are pandas, numpy, scikit-l
 pip install pandas numpy scikit-learn matplotlib notebook
 ```
 
+scikit-learn 1.8 or later is needed, because the Lasso selection uses `LogisticRegression(l1_ratio=1, ...)`.
+
 1. Download `master_functionals_new_features.csv` from OSF and put it in the same folder as `experiments.ipynb`.
 2. Open the notebook with `jupyter notebook experiments.ipynb` and run all the cells from top to bottom (Kernel > Restart & Run All).
 3. The notebook writes `results.txt`, `results.json`, `results_summary.csv` and `auc_by_feature_set.png` in the same folder. The seed is fixed, so you get the same numbers as in the paper.
 
 The full run takes a while (more than one hour on a laptop), mostly because of the 100 random sets and the 1,000 permutations. To test that everything works, you can lower `N_RANDOM` and `N_PERM` at the top of the notebook first.
 
-The paper and the slides are written in LaTeX and were compiled with pdfLaTeX on Overleaf.
+The paper and the slides are written in LaTeX on Overleaf. To compile the paper again, upload `report/overleaf_project.zip` to Overleaf (New Project > Upload Project) and compile with pdfLaTeX.
 
 ## References
 

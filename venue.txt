@@ -1,0 +1,81 @@
+Publication venue for our paper
+"Do We Need 94 Features ? Predicting Eyewitness Accuracy from the Voice with a Minimal Model"
+Majd Chamas, Mounia Hihoud - Research Methodology, Université Jean Monnet de Saint-Étienne
+
+
+1. Chosen venue
+
+Journal of Nonverbal Behavior (Springer Nature)
+Type : peer-reviewed journal
+Article type : original empirical research article
+Website : https://link.springer.com/journal/10919
+ISSN : 0191-5886 (print), 1573-3653 (online)
+
+
+2. Track
+
+The Journal of Nonverbal Behavior is a journal and not a conference, so there
+is no track. Our paper would be submitted as a regular research article.
+
+If we had to choose a conference instead, we would pick Interspeech (the
+conference of the International Speech Communication Association, ISCA), in
+the scientific area "Analysis of Paralinguistics in Speech and Language". We
+did not choose it as our main venue because Interspeech papers are limited to
+4 pages in two columns, which is too short for our protocol, our controls and
+our discussion of the results.
+
+
+3. How we found the venue
+
+We found it through the paper our project is built on. Gustafsson, Lachmann
+and Laukka (2025), "Machine learning predicts accuracy in eyewitnesses'
+voices", was published in the Journal of Nonverbal Behavior, 49(1) : 155-169.
+Our study uses their public data, reproduces their model and tests a direct
+follow-up of their own feature importance analyses, so it is natural to send
+it to the journal where the original study was discussed. The other papers
+we cite on eyewitness accuracy and the voice are published in psychology
+journals of the same kind (Applied Cognitive Psychology, Journal of
+Experimental Psychology : Applied, Speech Communication), which confirmed
+that this community publishes in psychology journals rather than in pure
+machine learning venues.
+
+
+4. How we checked its reputation
+
+- Publisher : Springer Nature, a major academic publisher. The journal has
+  existed since 1976 (first under the name Environmental Psychology and
+  Nonverbal Behavior).
+- Peer review : all papers are peer-reviewed. Since October 2024 the journal
+  uses double anonymous peer review for all new submissions.
+- Indexing : the journal is indexed in Web of Science (Social Sciences
+  Citation Index) and in Scopus.
+- Metrics : the journal page of Springer gives a Journal Impact Factor of 1.2
+  (2023) and a 5-year Impact Factor of 2.7. On SCImago the journal is ranked
+  Q1 in Social Psychology.
+- We checked these points on the Springer page of the journal, on its
+  Wikipedia page and on SCImago / Web of Science journal lists. We also
+  checked that it is not a predatory journal : it belongs to a known
+  publisher, its editor and editorial board are listed, and it has a long
+  publication history.
+
+
+5. How we checked its relevance
+
+The aims and scope of the journal cover empirical research on all major
+areas of nonverbal behavior, and paralanguage (the way things are said,
+such as pauses, loudness and pitch) is explicitly listed among its topics.
+Our paper is exactly about paralanguage : it asks whether a few vocal cues
+(pause length, loudness and formant amplitude) are enough to predict if an
+eyewitness statement is correct. The original paper we build on was
+published there, so our results are directly relevant to its readers.
+
+
+6. Template
+
+The journal is published by Springer Nature, which recommends its own LaTeX
+template for its journals ("Springer Nature LaTeX template", sn-jnl class,
+available on Overleaf). We wrote our paper with this template, using the
+APA reference style (option sn-apa), which is the usual style in psychology
+journals. Following the template, the paper ends with the Declarations
+section (funding, competing interests, ethics, data and code availability,
+author contributions).
